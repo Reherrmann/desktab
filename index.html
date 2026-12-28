@@ -119,6 +119,11 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 .app button{padding:8px 14px;font-size:13px}
 .app button.f{background:#3b1d1d;color:#f87171}
 .tag{background:#3b1d1d;color:#f87171;font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px;font-weight:600}
+/* Resumo */
+.resumo{padding:14px 24px 60px}
+.resumo .card{cursor:pointer;min-height:130px}
+.rv{font-size:22px;font-weight:700;margin-bottom:6px}
+.rl{font-size:13px;color:#8a93a3;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Ajustes */
 #ajustes{position:fixed;top:0;left:0;right:0;bottom:0;background:#0b0d10;z-index:10;display:none}
 #ajustes .card{margin-bottom:14px}
@@ -133,7 +138,7 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 <body>
 <div id="trilho">
   <!-- 1. Relógio + timer -->
-  <section class="tela"><div class="pag">
+  <section class="tela" style="overflow-y:auto;-webkit-overflow-scrolling:touch"><div class="pag" style="height:calc(100% - 26px);padding-bottom:0">
     <div class="topo"><div><div class="tt" id="saud">Olá</div><div class="st" id="data"></div></div><div class="pill" id="stat"></div></div>
     <div class="corpo"><div class="lado">
       <div class="timer" id="timer"><button data-tm="5"><b>5</b>minutos</button><button data-tm="10"><b>10</b>minutos</button><button data-tm="30"><b>30</b>minutos</button></div>
@@ -141,7 +146,9 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
     </div>
       <div class="card relogio"><div class="hora"><span id="hora">--:--</span></div><div class="prog"><i id="segBarra"></i></div></div>
     </div>
-  </div></section>
+  </div>
+  <div class="resumo"><div class="st" style="margin:0 7px 10px">Resumo</div><div class="met" id="resumo"></div></div>
+  </section>
   <!-- 2. Porta-retrato + Spotify -->
   <section class="tela" id="telaFotos">
     <div class="foto" id="fotoA"></div><div class="foto" id="fotoB"></div>
@@ -232,7 +239,7 @@ function http(met, url, hdr, corpo, cb) {
   x.send(corpo || null);
 }
 
-var VERSAO = '10';
+var VERSAO = '11';
 /* Recarrega sozinho quando sai versão nova no GitHub Pages */
 setInterval(function () {
   var x = new XMLHttpRequest();
@@ -315,7 +322,7 @@ function ajustarHora() {
   var k = Math.min(40 * (card.clientWidth - 36) * 0.92 / h.offsetWidth, livre);
   h.style.fontSize = Math.max(40, Math.floor(k)) + 'px';
 }
-relogio(); setInterval(relogio, 1000);
+relogio(); setInterval(relogio, 1000); setTimeout(function () { resumo(); setInterval(resumo, 2000); }, 0);
 ajustarHora(); setTimeout(ajustarHora, 1500); setTimeout(ajustarHora, 5000); setInterval(ajustarHora, 60000);
 window.addEventListener('resize', ajustarHora, false);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarHora);
@@ -649,6 +656,31 @@ function appTocar() {
   http('GET', macEnd('/fechar?nome=' + encodeURIComponent(ap.nome) + '&forcar=' + (ap.trav ? 1 : 0)), null, null, function () { setTimeout(macLer, 1500); });
 }
 macDesenhar(); macLer(); setInterval(macLer, 3000);
+
+/* ---------- Resumo (embaixo do relógio) ---------- */
+function resumo() {
+  var pend = [], i, lig = [], h = '';
+  for (i = 0; i < tarefas.length; i++) if (!tarefas[i].ok) pend.push(tarefas[i].t);
+  for (var n in alexaEst) if (alexaEst[n]) lig.push(n);
+  var s = (mac && mac.sis) || {};
+  var C = [
+    [3, '✅', 'Tarefas', pend.length ? pend.length + (pend.length === 1 ? ' pendente' : ' pendentes') : 'Tudo feito', pend.slice(0, 3)],
+    [3, '🎯', 'Foco', $('pomo').textContent, [(rodando ? 'Rodando · ' : 'Parado · ') + feitos.n + ' pomodoro(s) hoje']],
+    [2, '🏠', 'Casa', lig.length ? lig.length + (lig.length === 1 ? ' ligado' : ' ligados') : 'Tudo desligado', lig.length ? [lig.join(', ')] : ['Toque para controlar']],
+    [4, '💻', 'Meu Mac', mac ? 'Conectado' : 'Desconectado', mac ? ['Processador ' + Math.round(s.cpu || 0) + '% · Memória ' + Math.round(s.mem || 0) + '%'] : [c('macUrl', '') ? 'Procurando na rede…' : 'Configure nos Ajustes']]
+  ];
+  for (i = 0; i < C.length; i++) {
+    h += '<div class="card" data-ir="' + C[i][0] + '"><div class="lbl"><span class="ico">' + C[i][1] + '</span>' + C[i][2] + '</div><div class="rv">' + esc(C[i][3]) + '</div>';
+    for (var k = 0; k < C[i][4].length; k++) h += '<div class="rl">' + esc(C[i][4][k]) + '</div>';
+    h += '</div>';
+  }
+  $('resumo').innerHTML = h;
+}
+$('resumo').onclick = function (e) {
+  var t = e.target;
+  while (t && t !== this && !t.getAttribute('data-ir')) t = t.parentNode;
+  if (t && t !== this) irPara(+t.getAttribute('data-ir'));
+};
 
 /* ---------- Timer rápido ---------- */
 var tmFim = 0, tmBipe = null;
