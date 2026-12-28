@@ -36,7 +36,7 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 #pontos span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3a404a;margin:0 4px}
 #pontos span.on{background:#eef1f5;width:18px;border-radius:4px}
 /* Relógio */
-.relogio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.relogio{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .hora{font-weight:800;font-size:20vw;line-height:1;white-space:nowrap;display:inline-block;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .prog{height:8px;border-radius:4px;background:#252a33;overflow:hidden;width:72%;margin-top:3vmin}
 .prog i{display:block;height:100%;width:0;border-radius:4px;background:#60a5fa}
@@ -227,7 +227,7 @@ function http(met, url, hdr, corpo, cb) {
   x.send(corpo || null);
 }
 
-var VERSAO = '8';
+var VERSAO = '9';
 /* Recarrega sozinho quando sai versão nova no GitHub Pages */
 setInterval(function () {
   var x = new XMLHttpRequest();
@@ -304,10 +304,11 @@ function relogio() {
   $('stat').textContent = 'Semana ' + sem + ' · v' + VERSAO;
 }
 function ajustarHora() {
-  var h = $('hora').parentNode, k = 100;
-  h.style.fontSize = k + 'px';
-  k = Math.min(k * window.innerWidth * 0.86 / h.offsetWidth, window.innerHeight * 0.46);
-  h.style.fontSize = Math.floor(k) + 'px';
+  var h = $('hora').parentNode, card = h.parentNode, pr = $('segBarra').parentNode;
+  h.style.fontSize = '40px';
+  var livre = card.clientHeight - 36 - (pr.offsetHeight + 0.03 * Math.min(window.innerWidth, window.innerHeight)) - 8;
+  var k = Math.min(40 * (card.clientWidth - 36) * 0.92 / h.offsetWidth, livre);
+  h.style.fontSize = Math.max(40, Math.floor(k)) + 'px';
 }
 relogio(); setInterval(relogio, 1000);
 ajustarHora(); setTimeout(ajustarHora, 1500); setTimeout(ajustarHora, 5000); setInterval(ajustarHora, 60000);
@@ -571,7 +572,7 @@ tarefasDesenhar();
 /* ---------- Ajustes ---------- */
 function abrirAjustes() {
   $('cfSpId').value = c('spId', ''); $('cfHaUrl').value = c('haUrl', ''); $('cfHaToken').value = c('haToken', '');
-  $('cfHaEnt').value = c('haEnt', ''); $('cfAlexa').value = c('alexa', ALEXA_PADRAO); $('cfPomo').value = c('pomo', '25/5/15'); $('cfFotoSeg').value = c('fotoSeg', 12); $('cfCor').value = c('cor', '#60a5fa'); $('cfMacUrl').value = c('macUrl', ''); $('cfMacChave').value = c('macChave', ''); $('verAj').textContent = VERSAO;
+  $('cfHaEnt').value = c('haEnt', ''); $('cfAlexa').value = c('alexa', ALEXA_PADRAO); $('cfPomo').value = c('pomo', '25/5/15'); $('cfFotoSeg').value = c('fotoSeg', 12); $('cfCor').value = c('cor', '#60a5fa'); $('cfMacUrl').value = c('macUrl', ''); $('cfMacChave').value = c('macChave', ''); $('verAj').textContent = VERSAO + ' · tela ' + window.innerWidth + '×' + window.innerHeight;
   contarFotos(); $('ajustes').style.display = 'block';
 }
 $('btSpLogin').onclick = spLogin;
