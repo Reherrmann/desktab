@@ -6,104 +6,136 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0d0f12">
 <title>DESKtab</title>
-<link href="https://fonts.googleapis.com/css?family=Orbitron:400,700|Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#0d0f12;color:#e8e8e8;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
-button{font:inherit;color:inherit;background:#1e2228;border:0;border-radius:12px;padding:12px 16px;cursor:pointer}
-button:active{background:#2c323a}
-input,textarea{font:inherit;color:#e8e8e8;background:#1a1d22;border:1px solid #333;border-radius:8px;padding:10px;width:100%;-webkit-user-select:text;user-select:text}
-#trilho{position:absolute;top:0;left:0;height:100%;width:400%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-transition:-webkit-transform .3s ease;transition:transform .3s ease}
-.tela{width:25%;height:100%;position:relative;overflow:hidden}
-.rolar{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 24px 50px}
-#puxar{position:fixed;top:-50px;left:0;right:0;text-align:center;z-index:20;color:#4ff0ff;font:16px "Share Tech Mono",monospace;padding:12px;opacity:0}
-#subir{position:fixed;bottom:-50px;left:0;right:0;text-align:center;z-index:20;color:#4ff0ff;font:16px "Share Tech Mono",monospace;padding:12px;opacity:0}
-.timer{margin-top:4vmin;font-family:"Share Tech Mono",monospace;color:#4ff0ff}
-.timer button{background:transparent;border:1px solid #4ff0ff;color:inherit;font-size:3.4vmin;letter-spacing:.4vmin;padding:1.6vmin 3.5vmin;margin:0 1.2vmin;border-radius:6px}
-.timer button:active{background:rgba(255,255,255,.1)}
-#tmResta{font-size:7vmin;letter-spacing:.6vmin;vertical-align:middle;margin-right:2vmin}
-#alarme{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:#4ff0ff;color:#0d0f12;text-align:center;padding-top:30vh;font:bold 9vmin "Share Tech Mono",monospace;-webkit-animation:alarmePisca .8s infinite;animation:alarmePisca .8s infinite}
-#alarme small{display:block;font-size:3.5vmin;margin-top:4vmin}
-@-webkit-keyframes alarmePisca{50%{opacity:.25}}
-@keyframes alarmePisca{50%{opacity:.25}}
-.cores button{width:44px;height:44px;margin:4px;border-radius:50%;border:2px solid #333;padding:0}
-.alx{width:calc(33.33% - 16px);margin:8px;border:1px solid #2a3038;border-radius:10px;padding:16px;font-family:"Share Tech Mono",monospace;-webkit-transition:box-shadow .3s;transition:box-shadow .3s}
-.alx .ic{font-size:34px}
-.alxNome{font-size:20px;letter-spacing:3px;margin:6px 0 12px;text-transform:uppercase;color:#7fb8c4}
-.alx button{width:48%;font-size:16px;letter-spacing:2px;padding:14px 0;background:#161a20}
-.alx button+button{margin-left:4%}
-.alxMsg{font-size:12px;color:#5a7;height:16px;margin-top:8px}
-#pontos{position:fixed;bottom:10px;left:0;right:0;text-align:center;z-index:5}
-#pontos span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#444;margin:0 5px}
-#pontos span.on{background:#e8e8e8}
-.col{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;height:100%}
-/* Relógio: troque este bloco quando escolher o modelo */
-.tech{position:relative;width:100%;padding:4vmin 3vw;text-align:center;font-family:"Share Tech Mono",monospace;color:#4ff0ff}
-.tech:before,.tech:after{content:"";position:absolute;width:28px;height:28px;border:2px solid #4ff0ff;opacity:.6}
-.tech:before{top:0;left:0;border-right:0;border-bottom:0}
-.tech:after{bottom:0;right:0;border-left:0;border-top:0}
-.hora{font-family:Orbitron,"Share Tech Mono",monospace;font-weight:700;font-size:20vw;line-height:1;white-space:nowrap;display:inline-block;text-shadow:0 0 12px rgba(79,240,255,.55)}
-.hora small{font-size:7vmin;color:#ff3fa4;text-shadow:0 0 10px rgba(255,63,164,.6);margin-left:1vmin}
-.barra{height:3px;background:#12303a;margin:2vmin 0 1.5vmin}
-.barra i{display:block;height:100%;width:0;background:#4ff0ff;box-shadow:0 0 8px #4ff0ff}
-.data{font-size:5vmin;letter-spacing:.5vmin;color:#7fb8c4}
-.stat{font-size:3.4vmin;color:#3d6c78;margin-top:1vmin;letter-spacing:.3vmin}
+html,body{height:100%;overflow:hidden;background:#0b0d10;color:#eef1f5;font-family:Inter,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;font-weight:600;color:inherit;background:#252a33;border:0;border-radius:14px;padding:12px 16px;cursor:pointer}
+button:active{opacity:.7}
+input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-radius:12px;padding:12px;width:100%;-webkit-user-select:text;user-select:text}
+#trilho{position:absolute;top:0;left:0;height:100%;width:500%;display:flex;transition:transform .3s ease}
+.tela{width:20%;height:100%;position:relative;overflow:hidden}
+.rolar{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 24px 44px}
+.pag{display:flex;flex-direction:column;height:100%;padding:22px 24px 40px}
+.pag>*+*{margin-top:14px}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pag .topo{margin-bottom:0}
+.tt{font-size:24px;font-weight:700}
+.st{font-size:14px;color:#8a93a3;margin-top:2px}
+.pill{background:#1b1f26;border-radius:20px;padding:8px 14px;font-size:13px;color:#b8c0cc;display:flex;align-items:center;white-space:nowrap}
+.pill i{margin-right:8px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#6b7280}
+.pill.on i{background:#4ade80}
+.card{background:#1b1f26;border-radius:20px;padding:18px}
+.lbl{font-size:13px;color:#8a93a3;font-weight:500;display:flex;align-items:center;margin-bottom:12px}
+.lbl .ico{margin-right:10px}
+.ico{width:36px;height:36px;border-radius:11px;background:#252a33;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+#puxar,#subir{position:fixed;left:50%;margin-left:-130px;width:260px;text-align:center;z-index:20;background:#252a33;color:#eef1f5;font-size:14px;font-weight:600;border-radius:20px;padding:10px;opacity:0}
+#puxar{top:-50px}#subir{bottom:-50px}
+#pontos{position:fixed;bottom:12px;left:0;right:0;text-align:center;z-index:5}
+#pontos span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3a404a;margin:0 4px}
+#pontos span.on{background:#eef1f5;width:18px;border-radius:4px}
+/* Relógio */
+.relogio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hora{font-weight:800;font-size:20vw;line-height:1;white-space:nowrap;display:inline-block;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.prog{height:8px;border-radius:4px;background:#252a33;overflow:hidden;width:72%;margin-top:3vmin}
+.prog i{display:block;height:100%;width:0;border-radius:4px;background:#60a5fa}
+.timer{display:flex}
+.timer>*+*{margin-left:14px}
+.timer button{flex:1;background:#1b1f26;border-radius:20px;padding:2.6vmin 0;font-size:3vmin;font-weight:500;color:#b8c0cc}
+.timer button b{display:block;font-size:6vmin;font-weight:700;color:#eef1f5}
+#timerRoda{align-items:center;background:#1b1f26;border-radius:20px;padding:2vmin 2.6vmin}
+#tmResta{flex:1;font-size:7vmin;font-weight:700;font-variant-numeric:tabular-nums}
+#tmParar{flex:0 0 auto;padding:2vmin 4vmin}
+#alarme{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:#60a5fa;color:#0b0d10;text-align:center;padding-top:30vh;font-size:9vmin;font-weight:800;animation:alarmePisca .8s infinite}
+#alarme small{display:block;font-size:3.5vmin;font-weight:500;margin-top:4vmin}
+@keyframes alarmePisca{50%{opacity:.3}}
 /* Spotify */
-.sp{width:100%;max-width:640px;margin-top:5vmin;background:#16191e;border-radius:16px;padding:14px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
-.sp-capa{width:72px;height:72px;border-radius:8px;background:#222 center/cover no-repeat;-webkit-flex-shrink:0;flex-shrink:0;margin-right:14px}
-.sp-info{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0}
-.sp-tit{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-art{font-size:14px;color:#9aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
-.sp-bts button{padding:8px 14px;margin-right:6px;font-size:18px}
-.sp-vol{width:100%;margin-top:8px}
-.sp-msg{font-size:14px;color:#9aa}
+.sp{width:100%;max-width:640px;background:#1b1f26;border-radius:20px;padding:14px;display:flex;align-items:center}
+.sp-capa{width:72px;height:72px;border-radius:12px;background:#252a33 center/cover no-repeat;flex-shrink:0;margin-right:14px}
+.sp-info{flex:1;min-width:0}
+.sp-tit{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-art{font-size:14px;color:#8a93a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+.sp-bts button{padding:8px 16px;margin-right:6px;font-size:18px}
+.sp-vol{width:100%;margin-top:8px;padding:0;background:none}
 /* Fotos */
-.foto{position:absolute;top:0;left:0;right:0;bottom:0;background:#000 center/contain no-repeat;opacity:0;-webkit-transition:opacity 1.2s;transition:opacity 1.2s}
+.foto{position:absolute;top:0;left:0;right:0;bottom:0;background:#000 center/contain no-repeat;opacity:0;transition:opacity 1.2s}
 .foto.on{opacity:1}
-#fotosBarra{position:absolute;left:16px;right:16px;bottom:30px}
-#fotosBarra .sp{margin:0 auto;background:rgba(15,17,20,.75)}
-#fotosVazio{position:absolute;top:40%;width:100%;text-align:center;color:#9aa}
+#fotosBarra{position:absolute;left:16px;right:16px;bottom:32px}
+#fotosBarra .sp{margin:0 auto;background:rgba(27,31,38,.85)}
+#fotosVazio{position:absolute;top:38%;width:100%;text-align:center;color:#8a93a3}
 /* Casa */
-.grade{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -6px}
-.disp{width:calc(33.33% - 12px);margin:6px;padding:18px 12px;text-align:left;min-height:96px}
-.disp b{display:block;font-size:16px;font-weight:normal}
-.disp small{color:#9aa}
-.disp.lig{background:#f5a623;color:#111}
-.disp.lig small{color:#333}
-h2{font-weight:300;font-size:24px;margin-bottom:14px}
-.aviso{color:#e88;margin:10px 0}
-/* Trabalho */
-.duas{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
-.duas>div{-webkit-box-flex:1;-webkit-flex:1 1 320px;flex:1 1 320px;margin:0 10px 20px}
-.pomo{font-size:16vmin;font-weight:100;text-align:center}
+.grade{display:flex;flex-wrap:wrap;margin:-7px}
+.alx{width:calc(33.33% - 14px);margin:7px;background:#1b1f26;border-radius:20px;padding:18px;border:2px solid transparent;transition:border-color .3s}
+.alx .ic{width:44px;height:44px;border-radius:13px;background:#252a33;display:flex;align-items:center;justify-content:center;font-size:22px}
+.alxNome{font-size:18px;font-weight:600;margin:12px 0 14px}
+.alx button{width:48%;padding:14px 0;font-size:15px}
+.alx button+button{margin-left:4%}
+.alxMsg{font-size:12px;color:#4ade80;height:16px;margin-top:8px}
+.disp{width:calc(33.33% - 14px);margin:7px;padding:18px;text-align:left;min-height:96px;background:#1b1f26;border-radius:20px}
+.disp b{display:block;font-size:16px}
+.disp small{color:#8a93a3;font-weight:400}
+.aviso{color:#f87171;margin:10px 0}
+/* Trabalho e Mac: duas colunas */
+.duas{display:flex;flex-wrap:wrap;align-items:flex-start;margin:0 -7px}
+.duas>*{flex:1 1 320px;margin:0 7px 14px}
+.pomo{font-size:15vmin;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0 12px}
 .centro{text-align:center}
 .centro button{margin:4px}
-.tarefa{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:12px 0;border-bottom:1px solid #222}
-.tarefa span{-webkit-box-flex:1;-webkit-flex:1;flex:1;cursor:pointer}
-.tarefa.ok span{text-decoration:line-through;color:#666}
-.tarefa button{padding:4px 12px}
-.linha{display:-webkit-box;display:-webkit-flex;display:flex;margin-bottom:12px}
-.linha input{-webkit-box-flex:1;-webkit-flex:1;flex:1;margin-right:8px}
+.tarefa{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #252a33}
+.tarefa span{flex:1;cursor:pointer}
+.tarefa.ok span{text-decoration:line-through;color:#6b7280}
+.tarefa button{padding:6px 12px;background:none;color:#8a93a3}
+.linha{display:flex;margin-bottom:12px}
+.linha>*+*{margin-left:8px}
+.linha input{flex:1}
+/* Mac */
+.ccEst{font-size:24px;font-weight:700}
+.cc.pede{background:#2b2416;box-shadow:inset 0 0 0 1px #f59e0b66}
+.cmd{background:#111418;border-radius:12px;padding:12px 14px;font-family:monospace;font-size:15px;margin:14px 0;word-break:break-all;-webkit-user-select:text;user-select:text}
+.bts{display:flex}
+.bts button+button{margin-left:10px}
+.bts button{flex:1;padding:18px;font-size:16px}
+.bts .sim{background:#4ade80;color:#0b0d10}
+#ccNao{flex:.6}
+.passo{display:flex;align-items:center;font-size:14px;color:#b8c0cc;padding:6px 0}
+.passo em{font-style:normal;width:22px;height:22px;border-radius:50%;background:#1d3a2a;color:#4ade80;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:10px}
+.passo.agora em{background:#1e3352;color:#60a5fa}
+.seg{display:flex;background:#1b1f26;border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;background:none;padding:10px;color:#8a93a3;font-size:14px}
+.seg button.on{background:#252a33;color:#eef1f5}
+.met{display:flex;flex-wrap:wrap;margin:-7px}
+.met .card{flex:1 1 20%;margin:7px;min-width:150px}
+.m .v{font-size:30px;font-weight:700}
+.m .v small{font-size:15px;color:#8a93a3;font-weight:500}
+.barra2{height:6px;border-radius:3px;background:#252a33;margin-top:10px;overflow:hidden}
+.barra2 i{display:block;height:100%;border-radius:3px}
+.app{display:flex;align-items:center;padding:8px 0}
+.app button{margin-left:12px}
+.app .an{flex:1;font-size:15px;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app .an small{display:block;font-size:12px;color:#8a93a3;font-weight:400}
+.app button{padding:8px 14px;font-size:13px}
+.app button.f{background:#3b1d1d;color:#f87171}
+.tag{background:#3b1d1d;color:#f87171;font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px;font-weight:600}
 /* Ajustes */
-#ajustes{position:fixed;top:0;left:0;right:0;bottom:0;background:#0d0f12;z-index:10;display:none}
-#ajustes label{display:block;margin:14px 0 4px;color:#9aa;font-size:14px}
-.alerta{-webkit-animation:pisca 1s 3;animation:pisca 1s 3}
-@-webkit-keyframes pisca{50%{background:#f5a623}}
-@keyframes pisca{50%{background:#f5a623}}
+#ajustes{position:fixed;top:0;left:0;right:0;bottom:0;background:#0b0d10;z-index:10;display:none}
+#ajustes .card{margin-bottom:14px}
+#ajustes label{display:block;margin:12px 0 6px;color:#8a93a3;font-size:13px}
+#ajustes h3{font-size:16px;font-weight:700}
+.cores{display:flex;flex-wrap:wrap;align-items:center}
+.cores button{width:40px;height:40px;margin:4px;border-radius:50%;padding:0}
+.alerta{animation:pisca 1s 3}
+@keyframes pisca{50%{background:#f59e0b}}
 </style>
 </head>
 <body>
 <div id="trilho">
-  <!-- 1. Geral: relógio + Spotify -->
-  <section class="tela"><div class="col" style="padding:24px">
-    <div class="tech">
-      <div class="hora"><span id="hora">--:--</span></div>
-      <div class="barra"><i id="segBarra"></i></div>
-      <div class="data" id="data"></div>
-      <div class="stat" id="stat"></div>
-    </div>
-    <div class="timer" id="timer"><button data-tm="5">5 MIN</button><button data-tm="10">10 MIN</button><button data-tm="30">30 MIN</button></div>
-    <div class="timer" id="timerRoda" style="display:none"><span id="tmResta">00:00</span><button id="tmParar">✕</button></div>
+  <!-- 1. Relógio + timer -->
+  <section class="tela"><div class="pag">
+    <div class="topo"><div><div class="tt" id="saud">Olá</div><div class="st" id="data"></div></div><div class="pill" id="stat"></div></div>
+    <div class="card relogio"><div class="hora"><span id="hora">--:--</span></div><div class="prog"><i id="segBarra"></i></div></div>
+    <div class="timer" id="timer"><button data-tm="5"><b>5</b>minutos</button><button data-tm="10"><b>10</b>minutos</button><button data-tm="30"><b>30</b>minutos</button></div>
+    <div class="timer" id="timerRoda" style="display:none"><span class="ico">⏳</span><span id="tmResta">00:00</span><button id="tmParar">Cancelar</button></div>
   </div></section>
   <!-- 2. Porta-retrato + Spotify -->
   <section class="tela" id="telaFotos">
@@ -112,44 +144,65 @@ h2{font-weight:300;font-size:24px;margin-bottom:14px}
     <div id="fotosBarra"><div class="sp"></div></div>
   </section>
   <!-- 3. Casa -->
-  <section class="tela rolar"><h2>Casa</h2><div id="casaMsg"></div><div class="grade" id="casa"></div></section>
+  <section class="tela rolar">
+    <div class="topo"><div><div class="tt">Casa</div><div class="st">Toque para ligar ou desligar</div></div></div>
+    <div id="casaMsg"></div><div class="grade" id="casa"></div>
+  </section>
   <!-- 4. Trabalho -->
-  <section class="tela rolar"><div class="duas">
-    <div><h2>Foco</h2>
-      <div class="pomo" id="pomo">25:00</div>
-      <div class="centro">
-        <button id="pIni">Iniciar</button><button id="pZera">Zerar</button><br>
-        <button data-m="foco">Foco</button><button data-m="pausa">Pausa</button><button data-m="longa">Pausa longa</button>
-        <p style="color:#9aa;margin-top:10px" id="pomoInfo"></p>
+  <section class="tela rolar">
+    <div class="topo"><div><div class="tt">Trabalho</div><div class="st" id="pomoInfo"></div></div></div>
+    <div class="duas">
+      <div class="card"><div class="lbl"><span class="ico">🎯</span>Foco</div>
+        <div class="pomo" id="pomo">25:00</div>
+        <div class="centro">
+          <button id="pIni" class="accbg">Iniciar</button><button id="pZera">Zerar</button><br>
+          <button data-m="foco">Foco</button><button data-m="pausa">Pausa</button><button data-m="longa">Pausa longa</button>
+        </div>
+      </div>
+      <div class="card"><div class="lbl"><span class="ico">✅</span>Tarefas</div>
+        <div class="linha"><input id="novaTarefa" placeholder="Nova tarefa"><button id="addTarefa">+</button></div>
+        <div id="tarefas"></div>
       </div>
     </div>
-    <div><h2>Tarefas</h2>
-      <div class="linha"><input id="novaTarefa" placeholder="Nova tarefa"><button id="addTarefa">+</button></div>
-      <div id="tarefas"></div>
-    </div>
-  </div></section>
+  </section>
+  <!-- 5. Meu Mac -->
+  <section class="tela rolar">
+    <div class="topo"><div><div class="tt">Meu Mac</div><div class="st" id="macSub">Puxe a tela para cima para configurar</div></div><div class="pill" id="macOn"><i></i>Desconectado</div></div>
+    <div class="met" id="macMet"></div>
+    <div class="card" id="macApps" style="margin-top:14px"></div>
+  </section>
 </div>
-<div id="alarme">TEMPO ESGOTADO<small>toque para parar</small></div>
+<div id="alarme">Tempo esgotado<small>toque para parar</small></div>
 <style id="tema"></style>
 <div id="puxar">↻ Solte para atualizar</div>
 <div id="subir">⚙ Solte para abrir os ajustes</div>
-<div id="pontos"><span class="on"></span><span></span><span></span><span></span></div>
+<div id="pontos"><span class="on"></span><span></span><span></span><span></span><span></span></div>
 
 <div id="ajustes" class="rolar">
-  <h2>Ajustes</h2>
-  <label>Spotify Client ID (developer.spotify.com)</label><input id="cfSpId">
-  <p style="margin:8px 0"><button id="btSpLogin">Conectar Spotify</button> <button id="btSpSair">Desconectar</button></p>
-  <label>Alexa — um por linha: Nome | link para LIGAR | link para DESLIGAR</label><textarea id="cfAlexa" rows="6"></textarea>
-  <label>Home Assistant — endereço (ex: http://192.168.0.10:8123)</label><input id="cfHaUrl">
-  <label>Home Assistant — token de acesso de longa duração</label><input id="cfHaToken">
-  <label>Dispositivos (um por linha: entidade | Nome)</label><textarea id="cfHaEnt" rows="5" placeholder="light.sala | Luz da sala"></textarea>
-  <label>Minutos de foco / pausa / pausa longa</label><input id="cfPomo" placeholder="25/5/15">
-  <label>Cor do relógio e do timer</label>
-  <div class="linha"><input type="color" id="cfCor" style="width:80px;height:48px;padding:2px"><div class="cores" id="cores"></div></div>
-  <label>Segundos por foto</label><input id="cfFotoSeg">
-  <label>Fotos</label>
-  <p><button id="btAddFotos">Adicionar fotos</button> <button id="btLimpaFotos">Apagar todas</button> <span id="nFotos"></span></p>
-  <p style="margin-top:24px"><button id="btSalvar" style="background:#f5a623;color:#111">Salvar e fechar</button></p>
+  <div class="topo"><div><div class="tt">Ajustes</div><div class="st">DESKtab v<span id="verAj"></span></div></div><button id="btSalvar" class="accbg">Salvar e fechar</button></div>
+  <div class="card"><h3>Aparência</h3>
+    <label>Cor de destaque</label>
+    <div class="linha"><input type="color" id="cfCor" style="width:80px;height:48px;padding:2px;flex:0 0 80px"><div class="cores" id="cores"></div></div>
+  </div>
+  <div class="card"><h3>Meu Mac</h3>
+    <label>Endereço do Mac (o programa mostra, ex: http://192.168.0.20:7777)</label><input id="cfMacUrl">
+    <label>Chave (o programa mostra)</label><input id="cfMacChave">
+  </div>
+  <div class="card"><h3>Casa</h3>
+    <label>Alexa — um por linha: Nome | link para LIGAR | link para DESLIGAR</label><textarea id="cfAlexa" rows="6"></textarea>
+    <label>Home Assistant — endereço (ex: http://192.168.0.10:8123)</label><input id="cfHaUrl">
+    <label>Home Assistant — token de acesso de longa duração</label><input id="cfHaToken">
+    <label>Home Assistant — dispositivos (um por linha: entidade | Nome)</label><textarea id="cfHaEnt" rows="4" placeholder="light.sala | Luz da sala"></textarea>
+  </div>
+  <div class="card"><h3>Spotify</h3>
+    <label>Client ID (developer.spotify.com)</label><input id="cfSpId">
+    <p style="margin-top:10px"><button id="btSpLogin">Conectar Spotify</button> <button id="btSpSair">Desconectar</button></p>
+  </div>
+  <div class="card"><h3>Fotos e trabalho</h3>
+    <label>Segundos por foto</label><input id="cfFotoSeg">
+    <p style="margin-top:10px"><button id="btAddFotos">Adicionar fotos</button> <button id="btLimpaFotos">Apagar todas</button> <span id="nFotos" class="st"></span></p>
+    <label>Minutos de foco / pausa / pausa longa</label><input id="cfPomo" placeholder="25/5/15">
+  </div>
 </div>
 <input type="file" id="arqFotos" accept="image/*" multiple style="display:none">
 
@@ -174,7 +227,7 @@ function http(met, url, hdr, corpo, cb) {
   x.send(corpo || null);
 }
 
-var VERSAO = '7';
+var VERSAO = '8';
 /* Recarrega sozinho quando sai versão nova no GitHub Pages */
 setInterval(function () {
   var x = new XMLHttpRequest();
@@ -189,7 +242,7 @@ var cfg = ler('cfg', {});
 function c(k, d) { return cfg[k] === undefined || cfg[k] === '' ? d : cfg[k]; }
 
 /* ---------- Deslizar entre telas ---------- */
-var trilho = $('trilho'), atual = 0, N = 4, x0 = null, y0 = 0, dx = 0, dy = 0, puxa = false, sobe = false;
+var trilho = $('trilho'), atual = 0, N = 5, x0 = null, y0 = 0, dx = 0, dy = 0, puxa = false, sobe = false;
 function subirMostra(v) {
   var p = $('subir'), t = 'translateY(' + (-Math.min(v, 140)) + 'px)';
   p.style.webkitTransform = p.style.transform = t; p.style.opacity = Math.min(v / 120, 1);
@@ -202,7 +255,7 @@ function puxarMostra(v) {
 }
 function irPara(i) {
   atual = Math.max(0, Math.min(N - 1, i));
-  var t = 'translateX(' + (-atual * 25) + '%)';
+  var t = 'translateX(' + (-atual * 20) + '%)';
   trilho.style.webkitTransition = trilho.style.transition = '';
   trilho.style.webkitTransform = trilho.style.transform = t;
   var p = $('pontos').children;
@@ -223,7 +276,7 @@ document.addEventListener('touchmove', function (e) {
   if (sobe && dy < 0 && -dy > Math.abs(dx) * 1.5) { e.preventDefault(); dx = 0; subirMostra(-dy); return; }
   if (Math.abs(dx) > Math.abs(dy)) {
     e.preventDefault();
-    var w = window.innerWidth, t = 'translateX(' + (-atual * w + dx) / 4 / w * 100 + '%)';
+    var w = window.innerWidth, t = 'translateX(' + (-atual * w + dx) / 5 / w * 100 + '%)';
     trilho.style.webkitTransition = trilho.style.transition = 'none';
     trilho.style.webkitTransform = trilho.style.transform = t;
   }
@@ -245,14 +298,15 @@ function relogio() {
   var sem = Math.ceil(((d - ini) / 864e5 + ini.getDay() + 1) / 7);
   $('hora').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
   $('segBarra').style.width = (d.getSeconds() / 59 * 100) + '%';
-  $('data').textContent = '> ' + DIAS[d.getDay()].slice(0, 3).toUpperCase() + ' // ' + pad(d.getDate()) + ' ' +
-    MESES[d.getMonth()].slice(0, 3).toUpperCase() + ' ' + d.getFullYear();
-  $('stat').textContent = 'SEM ' + pad(sem) + ' · DIA ' + Math.ceil((d - ini + 1) / 864e5) + ' · SYS ONLINE · v' + VERSAO;
+  var hh = d.getHours();
+  $('saud').textContent = hh < 5 ? 'Boa noite' : hh < 12 ? 'Bom dia' : hh < 18 ? 'Boa tarde' : 'Boa noite';
+  $('data').textContent = DIAS[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+  $('stat').textContent = 'Semana ' + sem + ' · v' + VERSAO;
 }
 function ajustarHora() {
   var h = $('hora').parentNode, k = 100;
   h.style.fontSize = k + 'px';
-  k = Math.min(k * window.innerWidth * 0.72 / h.offsetWidth, window.innerHeight * 0.36);
+  k = Math.min(k * window.innerWidth * 0.86 / h.offsetWidth, window.innerHeight * 0.46);
   h.style.fontSize = Math.floor(k) + 'px';
 }
 relogio(); setInterval(relogio, 1000);
@@ -411,7 +465,7 @@ function alexaMontar() {
   var l = alexaLista(), h = '';
   for (var i = 0; i < l.length; i++)
     h += '<div class="alx' + (alexaEst[l[i].nome] ? ' lig' : '') + '"><div class="ic">' + alexaIcone(l[i].nome) + '</div>' +
-      '<div class="alxNome">' + esc(l[i].nome) + '</div><button data-i="' + i + '" data-on="1">ON</button><button data-i="' + i + '" data-on="0">OFF</button>' +
+      '<div class="alxNome">' + esc(l[i].nome) + '</div><button data-i="' + i + '" data-on="1">Ligar</button><button data-i="' + i + '" data-on="0">Desligar</button>' +
       '<div class="alxMsg"></div></div>';
   $('casa').innerHTML = h; $('casaMsg').innerHTML = '';
   var bts = $('casa').getElementsByTagName('button');
@@ -517,7 +571,7 @@ tarefasDesenhar();
 /* ---------- Ajustes ---------- */
 function abrirAjustes() {
   $('cfSpId').value = c('spId', ''); $('cfHaUrl').value = c('haUrl', ''); $('cfHaToken').value = c('haToken', '');
-  $('cfHaEnt').value = c('haEnt', ''); $('cfAlexa').value = c('alexa', ALEXA_PADRAO); $('cfPomo').value = c('pomo', '25/5/15'); $('cfFotoSeg').value = c('fotoSeg', 12); $('cfCor').value = c('cor', '#4ff0ff');
+  $('cfHaEnt').value = c('haEnt', ''); $('cfAlexa').value = c('alexa', ALEXA_PADRAO); $('cfPomo').value = c('pomo', '25/5/15'); $('cfFotoSeg').value = c('fotoSeg', 12); $('cfCor').value = c('cor', '#60a5fa'); $('cfMacUrl').value = c('macUrl', ''); $('cfMacChave').value = c('macChave', ''); $('verAj').textContent = VERSAO;
   contarFotos(); $('ajustes').style.display = 'block';
 }
 $('btSpLogin').onclick = spLogin;
@@ -525,17 +579,18 @@ $('btSpSair').onclick = function () { tok = null; estado = null; gravar('sptok',
 $('btSalvar').onclick = function () {
   cfg.spId = $('cfSpId').value.trim(); cfg.haUrl = $('cfHaUrl').value.trim(); cfg.haToken = $('cfHaToken').value.trim();
   cfg.haEnt = $('cfHaEnt').value; cfg.alexa = $('cfAlexa').value; cfg.pomo = $('cfPomo').value.trim(); cfg.fotoSeg = +$('cfFotoSeg').value || 12; cfg.cor = $('cfCor').value; aplicarCor();
+  cfg.macUrl = $('cfMacUrl').value.trim(); cfg.macChave = $('cfMacChave').value.trim(); macLer(); macDesenhar();
   gravar('cfg', cfg); $('ajustes').style.display = 'none'; casaMontar(); if (!rodando) pomoZerar();
 };
 
 /* ---------- Cor ---------- */
 function aplicarCor() {
-  var k = c('cor', '#4ff0ff');
-  $('tema').textContent = '.tech,.timer{color:' + k + '}.tech:before,.tech:after,.timer button{border-color:' + k + '}' +
-    '.hora{text-shadow:0 0 12px ' + k + '}.alx.lig{border-color:' + k + ';box-shadow:0 0 14px ' + k + '}.alx.lig .alxNome{color:' + k + '}.barra i{background:' + k + ';box-shadow:0 0 8px ' + k + '}#alarme{background:' + k + '}';
+  var k = c('cor', '#60a5fa');
+  $('tema').textContent = '.prog i,.accbg,#pontos span.on,.alx.lig .ic,#alarme{background:' + k + '}.accbg{color:#0b0d10}' +
+    '.alx.lig{border-color:' + k + '}.passo.agora em{color:' + k + '}.disp.lig{background:' + k + ';color:#0b0d10}.disp.lig small{color:#0b0d10}';
 }
 (function () {
-  var cores = ['#4ff0ff', '#ff3fa4', '#39ff88', '#ffb020', '#b388ff', '#ff4b4b', '#ffffff'], h = '';
+  var cores = ['#60a5fa', '#4ade80', '#f59e0b', '#c084fc', '#f472b6', '#f87171', '#eef1f5'], h = '';
   for (var i = 0; i < cores.length; i++) h += '<button style="background:' + cores[i] + '" data-cor="' + cores[i] + '"></button>';
   $('cores').innerHTML = h;
   var b = $('cores').getElementsByTagName('button');
@@ -543,9 +598,55 @@ function aplicarCor() {
 })();
 aplicarCor();
 
+/* ---------- Meu Mac ---------- */
+var mac = null, macFalhas = 0, appsAntes = '', appConf = -1;
+function macEnd(p) { return c('macUrl', '').replace(/\/+$/, '') + p + (p.indexOf('?') < 0 ? '?' : '&') + 'k=' + encodeURIComponent(c('macChave', '')); }
+function macLer() {
+  if (!c('macUrl', '')) return;
+  http('GET', macEnd('/estado'), null, null, function (st, j) {
+    if (st === 200 && j) { mac = j; macFalhas = 0; } else if (++macFalhas >= 3) mac = null;
+    macDesenhar();
+  });
+}
+function tempo(seg) {
+  var m = Math.round((seg || 0) / 60);
+  return m < 1 ? 'agora há pouco' : 'há ' + (m < 60 ? m + (m === 1 ? ' minuto' : ' minutos') : Math.floor(m / 60) + ' h ' + (m % 60) + ' min');
+}
+var MED = [['cpu', '⚙️', 'Processador', '#60a5fa'], ['mem', '🧠', 'Memória', '#c084fc'], ['disco', '💾', 'Disco', '#4ade80'], ['bat', '🔋', 'Bateria', '#f59e0b']];
+function macDesenhar() {
+  var on = !!mac, s = (mac && mac.sis) || {}, i, h = '';
+  $('macOn').className = 'pill' + (on ? ' on' : '');
+  $('macOn').innerHTML = '<i></i>' + (on ? 'Conectado' : 'Desconectado');
+  $('macSub').textContent = !c('macUrl', '') ? 'Puxe a tela para cima para configurar' : on ? (mac.nome || 'Conectado pelo Wi-Fi') : 'Procurando o Mac na rede…';
+  h = '';
+  for (i = 0; i < MED.length; i++) {
+    var v = s[MED[i][0]];
+    if (on && (v === undefined || v === null)) continue;
+    h += '<div class="card m"><div class="lbl"><span class="ico">' + MED[i][1] + '</span>' + MED[i][2] + '</div><div class="v">' +
+      (on ? Math.round(v) : '–') + '<small>%</small></div><div class="barra2"><i style="width:' + (on ? v : 0) + '%;background:' + MED[i][3] + '"></i></div></div>';
+  }
+  $('macMet').innerHTML = h;
+  var a = (mac && mac.apps) || [], js = JSON.stringify(a) + on + appConf;
+  if (js === appsAntes) return; appsAntes = js; h = '';
+  for (i = 0; i < a.length; i++)
+    h += '<div class="app"><div class="an">' + esc(a[i].nome) + (a[i].trav ? '<span class="tag">Travado</span>' : '') + '<small>' + esc(a[i].mem || '') +
+      '</small></div><button data-a="' + i + '"' + (a[i].trav ? ' class="f"' : '') + '>' + (appConf === i ? 'Certeza?' : a[i].trav ? 'Forçar' : 'Fechar') + '</button></div>';
+  $('macApps').innerHTML = '<div class="lbl"><span class="ico">🗂️</span>Apps abertos</div>' + (h || '<p class="st">' + (on ? 'Nenhum app aberto' : 'Sem conexão com o Mac') + '</p>');
+  var bs = $('macApps').getElementsByTagName('button');
+  for (i = 0; i < bs.length; i++) bs[i].onclick = appTocar;
+}
+function appTocar() {
+  var i = +this.getAttribute('data-a'), ap = mac && mac.apps && mac.apps[i];
+  if (!ap) return;
+  if (appConf !== i) { appConf = i; macDesenhar(); setTimeout(function () { if (appConf === i) { appConf = -1; macDesenhar(); } }, 4000); return; }
+  appConf = -1; this.textContent = 'Fechando…';
+  http('GET', macEnd('/fechar?nome=' + encodeURIComponent(ap.nome) + '&forcar=' + (ap.trav ? 1 : 0)), null, null, function () { setTimeout(macLer, 1500); });
+}
+macDesenhar(); macLer(); setInterval(macLer, 3000);
+
 /* ---------- Timer rápido ---------- */
 var tmFim = 0, tmBipe = null;
-function tmMostrar(rodando) { $('timer').style.display = rodando ? 'none' : 'block'; $('timerRoda').style.display = rodando ? 'block' : 'none'; }
+function tmMostrar(rodando) { $('timer').style.display = rodando ? 'none' : 'flex'; $('timerRoda').style.display = rodando ? 'flex' : 'none'; }
 var tb = $('timer').getElementsByTagName('button');
 for (var w = 0; w < tb.length; w++) tb[w].onclick = function () {
   if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
