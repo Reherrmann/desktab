@@ -40,12 +40,14 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 .hora{font-weight:800;font-size:20vw;line-height:1;white-space:nowrap;display:inline-block;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .prog{height:8px;border-radius:4px;background:#252a33;overflow:hidden;width:72%;margin-top:3vmin}
 .prog i{display:block;height:100%;width:0;border-radius:4px;background:#60a5fa}
-.timer{display:flex}
-.timer>*+*{margin-left:14px}
+.corpo{flex:1;display:flex;min-height:0}
+.lado{width:24%;display:flex;flex-direction:column;margin-right:14px}
+.timer{flex:1;display:flex;flex-direction:column}
+.timer>*+*{margin-top:14px}
 .timer button{flex:1;background:#1b1f26;border-radius:20px;padding:2.6vmin 0;font-size:3vmin;font-weight:500;color:#b8c0cc}
 .timer button b{display:block;font-size:6vmin;font-weight:700;color:#eef1f5}
-#timerRoda{align-items:center;background:#1b1f26;border-radius:20px;padding:2vmin 2.6vmin}
-#tmResta{flex:1;font-size:7vmin;font-weight:700;font-variant-numeric:tabular-nums}
+#timerRoda{align-items:center;justify-content:center;text-align:center;background:#1b1f26;border-radius:20px;padding:2vmin 2.6vmin}
+#tmResta{flex:0 0 auto;margin:3vmin 0;font-size:7vmin;font-weight:700;font-variant-numeric:tabular-nums}
 #tmParar{flex:0 0 auto;padding:2vmin 4vmin}
 #alarme{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:#60a5fa;color:#0b0d10;text-align:center;padding-top:30vh;font-size:9vmin;font-weight:800;animation:alarmePisca .8s infinite}
 #alarme small{display:block;font-size:3.5vmin;font-weight:500;margin-top:4vmin}
@@ -133,9 +135,12 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
   <!-- 1. Relógio + timer -->
   <section class="tela"><div class="pag">
     <div class="topo"><div><div class="tt" id="saud">Olá</div><div class="st" id="data"></div></div><div class="pill" id="stat"></div></div>
-    <div class="card relogio"><div class="hora"><span id="hora">--:--</span></div><div class="prog"><i id="segBarra"></i></div></div>
-    <div class="timer" id="timer"><button data-tm="5"><b>5</b>minutos</button><button data-tm="10"><b>10</b>minutos</button><button data-tm="30"><b>30</b>minutos</button></div>
-    <div class="timer" id="timerRoda" style="display:none"><span class="ico">⏳</span><span id="tmResta">00:00</span><button id="tmParar">Cancelar</button></div>
+    <div class="corpo"><div class="lado">
+      <div class="timer" id="timer"><button data-tm="5"><b>5</b>minutos</button><button data-tm="10"><b>10</b>minutos</button><button data-tm="30"><b>30</b>minutos</button></div>
+      <div class="timer" id="timerRoda" style="display:none"><span class="ico">⏳</span><span id="tmResta">00:00</span><button id="tmParar">Cancelar</button></div>
+    </div>
+      <div class="card relogio"><div class="hora"><span id="hora">--:--</span></div><div class="prog"><i id="segBarra"></i></div></div>
+    </div>
   </div></section>
   <!-- 2. Porta-retrato + Spotify -->
   <section class="tela" id="telaFotos">
@@ -227,7 +232,7 @@ function http(met, url, hdr, corpo, cb) {
   x.send(corpo || null);
 }
 
-var VERSAO = '9';
+var VERSAO = '10';
 /* Recarrega sozinho quando sai versão nova no GitHub Pages */
 setInterval(function () {
   var x = new XMLHttpRequest();
