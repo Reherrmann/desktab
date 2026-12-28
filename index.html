@@ -14,10 +14,9 @@ button{font:inherit;font-weight:600;color:inherit;background:#252a33;border:0;bo
 button:active{opacity:.7}
 input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-radius:12px;padding:12px;width:100%;-webkit-user-select:text;user-select:text}
 #trilho{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.tela{width:100%;min-height:100vh;position:relative;overflow:hidden}
+.tela{width:100%;position:relative;overflow:hidden}
 .tela+.tela{border-top:1px solid #1b1f26}
-#telaFotos{height:100vh}
-.rolar{padding:22px 36px 44px 24px}
+.rolar{padding:16px 36px 16px 24px}
 #ajustes{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pag{display:flex;flex-direction:column;height:100%;padding:22px 36px 40px 24px}
 .pag>*+*{margin-top:14px}
@@ -63,20 +62,14 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 .sp-art{font-size:14px;color:#8a93a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
 .sp-bts button{padding:8px 16px;margin-right:6px;font-size:18px}
 .sp-vol{width:100%;margin-top:8px;padding:0;background:none}
-/* Fotos */
-.foto{position:absolute;top:0;left:0;right:0;bottom:0;background:#000 center/contain no-repeat;opacity:0;transition:opacity 1.2s}
-.foto.on{opacity:1}
-#fotosBarra{position:absolute;left:16px;right:16px;bottom:32px}
-#fotosBarra .sp{margin:0 auto;background:rgba(27,31,38,.85)}
-#fotosVazio{position:absolute;top:38%;width:100%;text-align:center;color:#8a93a3}
 /* Casa */
 .grade{display:flex;flex-wrap:wrap;margin:-7px}
-.alx{width:calc(33.33% - 14px);margin:7px;background:#1b1f26;border-radius:20px;padding:18px;border:2px solid transparent;transition:border-color .3s}
-.alx .ic{width:44px;height:44px;border-radius:13px;background:#252a33;display:flex;align-items:center;justify-content:center;font-size:22px}
-.alxNome{font-size:18px;font-weight:600;margin:12px 0 14px}
-.alx button{width:48%;padding:14px 0;font-size:15px}
+.alx{width:calc(20% - 14px);min-width:150px;margin:7px;background:#1b1f26;border-radius:16px;padding:12px;border:2px solid transparent;transition:border-color .3s}
+.alx .ic{width:32px;height:32px;border-radius:10px;font-size:17px!important;background:#252a33;display:flex;align-items:center;justify-content:center;font-size:22px}
+.alxNome{font-size:15px;font-weight:600;margin:8px 0 10px}
+.alx button{width:48%;padding:9px 0;font-size:13px}
 .alx button+button{margin-left:4%}
-.alxMsg{font-size:12px;color:#4ade80;height:16px;margin-top:8px}
+.alxMsg{font-size:11px;color:#4ade80;height:14px;margin-top:4px}
 .disp{width:calc(33.33% - 14px);margin:7px;padding:18px;text-align:left;min-height:96px;background:#1b1f26;border-radius:20px}
 .disp b{display:block;font-size:16px}
 .disp small{color:#8a93a3;font-weight:400}
@@ -132,8 +125,8 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 .mini .barra2{margin-top:8px;clear:both}
 .timer button{min-height:0;padding:0}
 /* Resumo */
-.resumo{padding:14px 36px 30px 24px}
-.resumo .card{cursor:pointer;min-height:130px}
+.resumo{padding:6px 36px 16px 24px}
+.resumo .card{cursor:pointer;padding:14px}
 .rv{font-size:22px;font-weight:700;margin-bottom:6px}
 .rl{font-size:13px;color:#8a93a3;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Ajustes */
@@ -162,12 +155,6 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
     <div class="mini" id="macMini"></div>
   </div>
   <div class="resumo"><div class="st" style="margin:0 7px 10px">Resumo</div><div class="met" id="resumo"></div></div>
-  </section>
-  <!-- 2. Porta-retrato + Spotify -->
-  <section class="tela" id="telaFotos">
-    <div class="foto" id="fotoA"></div><div class="foto" id="fotoB"></div>
-    <div id="fotosVazio">Nenhuma foto ainda.<br><br><button id="btAddFotos2">Adicionar fotos</button></div>
-    <div id="fotosBarra"><div class="sp"></div></div>
   </section>
   <!-- 3. Casa -->
   <section class="tela rolar">
@@ -202,7 +189,7 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 <style id="tema"></style>
 <div id="puxar">↻ Solte para atualizar</div>
 <div id="subir">⚙ Solte para abrir os ajustes</div>
-<div id="pontos"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+<div id="pontos"><span class="on"></span><span></span><span></span><span></span></div>
 
 <div id="ajustes" class="rolar">
   <div class="topo"><div><div class="tt">Ajustes</div><div class="st">DESKtab v<span id="verAj"></span></div></div><button id="btSalvar" class="accbg">Salvar e fechar</button></div>
@@ -224,13 +211,7 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
     <label>Client ID (developer.spotify.com)</label><input id="cfSpId">
     <p style="margin-top:10px"><button id="btSpLogin">Conectar Spotify</button> <button id="btSpSair">Desconectar</button></p>
   </div>
-  <div class="card"><h3>Fotos e trabalho</h3>
-    <label>Segundos por foto</label><input id="cfFotoSeg">
-    <p style="margin-top:10px"><button id="btAddFotos">Adicionar fotos</button> <button id="btLimpaFotos">Apagar todas</button> <span id="nFotos" class="st"></span></p>
-    <label>Minutos de foco / pausa / pausa longa</label><input id="cfPomo" placeholder="25/5/15">
-  </div>
 </div>
-<input type="file" id="arqFotos" accept="image/*" multiple style="display:none">
 
 <script>
 (function () {
@@ -253,7 +234,7 @@ function http(met, url, hdr, corpo, cb) {
   x.send(corpo || null);
 }
 
-var VERSAO = '15';
+var VERSAO = '16';
 /* Recarrega sozinho quando sai versão nova no GitHub Pages */
 setInterval(function () {
   var x = new XMLHttpRequest();
@@ -268,7 +249,7 @@ var cfg = ler('cfg', {});
 function c(k, d) { return cfg[k] === undefined || cfg[k] === '' ? d : cfg[k]; }
 
 /* ---------- Telas empilhadas: rolar para baixo ---------- */
-var trilho = $('trilho'), atual = 0, N = 5, y0 = null, dy = 0, puxa = false, sobe = false;
+var trilho = $('trilho'), atual = 0, N = 4, y0 = null, dy = 0, puxa = false, sobe = false;
 function subirMostra(v) {
   var p = $('subir'), t = 'translateY(' + (-Math.min(v, 140)) + 'px)';
   p.style.webkitTransform = p.style.transform = t; p.style.opacity = Math.min(v / 120, 1);
@@ -286,7 +267,7 @@ function marcar() {
   atual = a;
   var p = $('pontos').children;
   for (k = 0; k < p.length; k++) p[k].className = k === atual ? 'on' : '';
-  if (atual === 2) casaAtualizar();
+  if (atual === 1) casaAtualizar();
 }
 function irPara(i) {
   i = Math.max(0, Math.min(N - 1, i));
@@ -429,42 +410,6 @@ function spAcao() {
 spLer(); setInterval(spLer, 5000);
 
 /* ---------- Porta-retrato ---------- */
-var fotos = ler('fotosIdx', []), fIdx = 0, fLado = 0;
-function fotoProx() {
-  $('fotosVazio').style.display = fotos.length ? 'none' : 'block';
-  if (!fotos.length || atual !== 1) return;
-  fIdx = (fIdx + 1) % fotos.length;
-  var de = fLado ? $('fotoB') : $('fotoA'), para = fLado ? $('fotoA') : $('fotoB');
-  para.style.backgroundImage = 'url(' + ler('foto.' + fotos[fIdx], '') + ')';
-  para.className = 'foto on'; de.className = 'foto'; fLado = 1 - fLado;
-}
-setInterval(fotoProx, c('fotoSeg', 12) * 1000); setTimeout(fotoProx, 300);
-function addFotos() { $('arqFotos').click(); }
-$('btAddFotos').onclick = $('btAddFotos2').onclick = addFotos;
-$('arqFotos').onchange = function () {
-  var arqs = this.files, i = 0, cheio = false;
-  (function proxima() {
-    if (i >= arqs.length || cheio) { gravar('fotosIdx', fotos); contarFotos(); fotoProx(); if (cheio) alert('Memória cheia: algumas fotos não couberam.'); return; }
-    var url = URL.createObjectURL(arqs[i++]), img = new Image();
-    img.onload = function () {
-      var m = 1280, e = Math.min(1, m / Math.max(img.width, img.height)), cv = document.createElement('canvas');
-      cv.width = Math.round(img.width * e); cv.height = Math.round(img.height * e);
-      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      URL.revokeObjectURL(url);
-      var id = Date.now() + '' + i;
-      if (gravar('foto.' + id, cv.toDataURL('image/jpeg', 0.72))) fotos.push(id); else cheio = true;
-      proxima();
-    };
-    img.onerror = proxima; img.src = url;
-  })();
-  this.value = '';
-};
-function contarFotos() { $('nFotos').textContent = fotos.length + ' foto(s)'; }
-$('btLimpaFotos').onclick = function () {
-  if (!confirm('Apagar todas as fotos?')) return;
-  for (var i = 0; i < fotos.length; i++) try { localStorage.removeItem('pm.foto.' + fotos[i]); } catch (e) {}
-  fotos = []; gravar('fotosIdx', fotos); contarFotos(); $('fotoA').className = $('fotoB').className = 'foto'; fotoProx();
-};
 
 /* ---------- Casa (Home Assistant) ---------- */
 var LIGA = { light: 1, 'switch': 1, fan: 1, input_boolean: 1, cover: 1, media_player: 1 };
@@ -537,7 +482,7 @@ function casaTocar() {
   if (dom === 'scene' || dom === 'script') haReq('POST', 'services/' + dom + '/turn_on', JSON.stringify({ entity_id: d.id }), function () {});
   else if (LIGA[dom]) haReq('POST', 'services/homeassistant/toggle', JSON.stringify({ entity_id: d.id }), function () { casaAtualizar(); });
 }
-casaMontar(); setInterval(function () { if (atual === 2) casaAtualizar(); }, 10000);
+casaMontar(); setInterval(function () { if (atual === 1) casaAtualizar(); }, 10000);
 
 /* ---------- Trabalho: Pomodoro + tarefas ---------- */
 var modo = 'foco', fimEm = 0, resta = 0, rodando = false, audio = null;
@@ -601,14 +546,14 @@ tarefasDesenhar();
 /* ---------- Ajustes ---------- */
 function abrirAjustes() {
   $('cfSpId').value = c('spId', ''); $('cfHaUrl').value = c('haUrl', ''); $('cfHaToken').value = c('haToken', '');
-  $('cfHaEnt').value = c('haEnt', ''); $('cfAlexa').value = c('alexa', ALEXA_PADRAO); $('cfPomo').value = c('pomo', '25/5/15'); $('cfFotoSeg').value = c('fotoSeg', 12); $('cfCor').value = c('cor', '#60a5fa'); $('cfMacUrl').value = c('macUrl', ''); $('cfMacChave').value = c('macChave', ''); $('verAj').textContent = VERSAO + ' · tela ' + window.innerWidth + '×' + window.innerHeight;
-  contarFotos(); $('ajustes').style.display = 'block';
+  $('cfHaEnt').value = c('haEnt', ''); $('cfAlexa').value = c('alexa', ALEXA_PADRAO); $('cfCor').value = c('cor', '#60a5fa'); $('cfMacUrl').value = c('macUrl', ''); $('cfMacChave').value = c('macChave', ''); $('verAj').textContent = VERSAO + ' · tela ' + window.innerWidth + '×' + window.innerHeight;
+  $('ajustes').style.display = 'block';
 }
 $('btSpLogin').onclick = spLogin;
 $('btSpSair').onclick = function () { tok = null; estado = null; gravar('sptok', null); spDesenhar(); };
 $('btSalvar').onclick = function () {
   cfg.spId = $('cfSpId').value.trim(); cfg.haUrl = $('cfHaUrl').value.trim(); cfg.haToken = $('cfHaToken').value.trim();
-  cfg.haEnt = $('cfHaEnt').value; cfg.alexa = $('cfAlexa').value; cfg.pomo = $('cfPomo').value.trim(); cfg.fotoSeg = +$('cfFotoSeg').value || 12; cfg.cor = $('cfCor').value; aplicarCor();
+  cfg.haEnt = $('cfHaEnt').value; cfg.alexa = $('cfAlexa').value; cfg.cor = $('cfCor').value; aplicarCor();
   cfg.macUrl = $('cfMacUrl').value.trim(); cfg.macChave = $('cfMacChave').value.trim(); macLer(); macDesenhar();
   gravar('cfg', cfg); $('ajustes').style.display = 'none'; casaMontar(); if (!rodando) pomoZerar();
 };
@@ -688,9 +633,9 @@ function resumo() {
   for (var n in alexaEst) if (alexaEst[n]) lig.push(n);
   var s = (mac && mac.sis) || {};
   var C = [
-    [3, '✅', 'Tarefas', pend.length ? pend.length + (pend.length === 1 ? ' pendente' : ' pendentes') : 'Tudo feito', pend.slice(0, 3)],
-    [2, '🏠', 'Casa', lig.length ? lig.length + (lig.length === 1 ? ' ligado' : ' ligados') : 'Tudo desligado', lig.length ? [lig.join(', ')] : ['Toque para controlar']],
-    [4, '💻', 'Meu Mac', mac ? 'Conectado' : 'Desconectado', mac ? ['Processador ' + Math.round(s.cpu || 0) + '% · Memória ' + Math.round(s.mem || 0) + '%'] : [c('macUrl', '') ? 'Procurando na rede…' : 'Configure nos Ajustes']]
+    [2, '✅', 'Tarefas', pend.length ? pend.length + (pend.length === 1 ? ' pendente' : ' pendentes') : 'Tudo feito', pend.slice(0, 3)],
+    [1, '🏠', 'Casa', lig.length ? lig.length + (lig.length === 1 ? ' ligado' : ' ligados') : 'Tudo desligado', lig.length ? [lig.join(', ')] : ['Toque para controlar']],
+    [3, '💻', 'Meu Mac', mac ? 'Conectado' : 'Desconectado', mac ? ['Processador ' + Math.round(s.cpu || 0) + '% · Memória ' + Math.round(s.mem || 0) + '%'] : [c('macUrl', '') ? 'Procurando na rede…' : 'Configure nos Ajustes']]
   ];
   for (i = 0; i < C.length; i++) {
     h += '<div class="card" data-ir="' + C[i][0] + '"><div class="lbl"><span class="ico">' + C[i][1] + '</span>' + C[i][2] + '</div><div class="rv">' + esc(C[i][3]) + '</div>';
