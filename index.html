@@ -13,10 +13,13 @@ html,body{height:100%;overflow:hidden;background:#0b0d10;color:#eef1f5;font-fami
 button{font:inherit;font-weight:600;color:inherit;background:#252a33;border:0;border-radius:14px;padding:12px 16px;cursor:pointer}
 button:active{opacity:.7}
 input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-radius:12px;padding:12px;width:100%;-webkit-user-select:text;user-select:text}
-#trilho{position:absolute;top:0;left:0;height:100%;width:500%;display:flex;transition:transform .3s ease}
-.tela{width:20%;height:100%;position:relative;overflow:hidden;touch-action:pan-y;-ms-touch-action:pan-y}
-.rolar{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 24px 44px}
-.pag{display:flex;flex-direction:column;height:100%;padding:22px 24px 40px}
+#trilho{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tela{width:100%;min-height:100vh;position:relative;overflow:hidden}
+.tela+.tela{border-top:1px solid #1b1f26}
+#telaFotos{height:100vh}
+.rolar{padding:22px 36px 44px 24px}
+#ajustes{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pag{display:flex;flex-direction:column;height:100%;padding:22px 36px 40px 24px}
 .pag>*+*{margin-top:14px}
 .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .pag .topo{margin-bottom:0}
@@ -32,9 +35,9 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 .ico{width:36px;height:36px;border-radius:11px;background:#252a33;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 #puxar,#subir{position:fixed;left:50%;margin-left:-130px;width:260px;text-align:center;z-index:20;background:#252a33;color:#eef1f5;font-size:14px;font-weight:600;border-radius:20px;padding:10px;opacity:0}
 #puxar{top:-50px}#subir{bottom:-50px}
-#pontos{position:fixed;bottom:12px;left:0;right:0;text-align:center;z-index:5}
-#pontos span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3a404a;margin:0 4px}
-#pontos span.on{background:#eef1f5;width:18px;border-radius:4px}
+#pontos{position:fixed;right:6px;top:50%;margin-top:-60px;z-index:5}
+#pontos span{display:block;width:8px;height:8px;border-radius:50%;background:#3a404a;margin:10px 6px;cursor:pointer}
+#pontos span.on{background:#eef1f5;height:20px;border-radius:4px}
 /* Relógio */
 .relogio{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .hora{font-weight:800;font-size:20vw;line-height:1;white-space:nowrap;display:inline-block;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -120,7 +123,7 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 .app button.f{background:#3b1d1d;color:#f87171}
 .tag{background:#3b1d1d;color:#f87171;font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px;font-weight:600}
 /* Resumo */
-.resumo{padding:14px 24px 60px}
+.resumo{padding:14px 36px 30px 24px}
 .resumo .card{cursor:pointer;min-height:130px}
 .rv{font-size:22px;font-weight:700;margin-bottom:6px}
 .rl{font-size:13px;color:#8a93a3;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -138,7 +141,7 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 <body>
 <div id="trilho">
   <!-- 1. Relógio + timer -->
-  <section class="tela" style="overflow-y:auto;-webkit-overflow-scrolling:touch"><div class="pag" style="height:calc(100% - 26px);padding-bottom:0">
+  <section class="tela"><div class="pag" style="height:calc(100vh - 26px);padding-bottom:0">
     <div class="topo"><div><div class="tt" id="saud">Olá</div><div class="st" id="data"></div></div><div class="pill" id="stat"></div></div>
     <div class="corpo"><div class="lado">
       <div class="timer" id="timer"><button data-tm="5"><b>5</b>minutos</button><button data-tm="10"><b>10</b>minutos</button><button data-tm="30"><b>30</b>minutos</button></div>
@@ -239,7 +242,7 @@ function http(met, url, hdr, corpo, cb) {
   x.send(corpo || null);
 }
 
-var VERSAO = '12';
+var VERSAO = '13';
 /* Recarrega sozinho quando sai versão nova no GitHub Pages */
 setInterval(function () {
   var x = new XMLHttpRequest();
@@ -253,8 +256,8 @@ setInterval(function () {
 var cfg = ler('cfg', {});
 function c(k, d) { return cfg[k] === undefined || cfg[k] === '' ? d : cfg[k]; }
 
-/* ---------- Deslizar entre telas ---------- */
-var trilho = $('trilho'), atual = 0, N = 5, x0 = null, y0 = 0, dx = 0, dy = 0, puxa = false, sobe = false;
+/* ---------- Telas empilhadas: rolar para baixo ---------- */
+var trilho = $('trilho'), atual = 0, N = 5, y0 = null, dy = 0, puxa = false, sobe = false;
 function subirMostra(v) {
   var p = $('subir'), t = 'translateY(' + (-Math.min(v, 140)) + 'px)';
   p.style.webkitTransform = p.style.transform = t; p.style.opacity = Math.min(v / 120, 1);
@@ -265,46 +268,45 @@ function puxarMostra(v) {
   p.style.webkitTransform = p.style.transform = t; p.style.opacity = Math.min(v / 120, 1);
   p.textContent = v > 120 ? '↻ Solte para atualizar' : '↓ Puxe para atualizar';
 }
-function irPara(i) {
-  atual = Math.max(0, Math.min(N - 1, i));
-  var t = 'translateX(' + (-atual * 20) + '%)';
-  trilho.style.webkitTransition = trilho.style.transition = '';
-  trilho.style.webkitTransform = trilho.style.transform = t;
+function marcar() {
+  var t = cls('tela'), meio = trilho.scrollTop + trilho.clientHeight / 2, a = 0;
+  for (var k = 0; k < t.length; k++) if (t[k].offsetTop <= meio) a = k;
+  if (a === atual && $('pontos').children[a].className === 'on') return;
+  atual = a;
   var p = $('pontos').children;
-  for (var k = 0; k < p.length; k++) p[k].className = k === atual ? 'on' : '';
+  for (k = 0; k < p.length; k++) p[k].className = k === atual ? 'on' : '';
   if (atual === 2) casaAtualizar();
 }
+function irPara(i) {
+  i = Math.max(0, Math.min(N - 1, i));
+  trilho.scrollTop = cls('tela')[i].offsetTop; marcar();
+}
+trilho.addEventListener('scroll', marcar, false);
+(function () {
+  var p = $('pontos').children;
+  for (var k = 0; k < p.length; k++) (function (n) { p[n].onclick = function () { irPara(n); }; })(k);
+})();
 document.addEventListener('touchstart', function (e) {
-  if (e.target.type === 'range' || $('ajustes').style.display === 'block') { x0 = null; return; }
-  x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; dy = 0;
-  var tl = cls('tela')[atual];
-  puxa = tl.scrollTop === 0;
-  sobe = tl.scrollTop + tl.clientHeight >= tl.scrollHeight - 2;
+  if ($('ajustes').style.display === 'block' || e.target.type === 'range') { y0 = null; return; }
+  y0 = e.touches[0].clientY; dy = 0;
+  puxa = trilho.scrollTop <= 0;
+  sobe = trilho.scrollTop + trilho.clientHeight >= trilho.scrollHeight - 2;
 }, false);
 document.addEventListener('touchmove', function (e) {
-  if (x0 === null) return;
-  dx = e.touches[0].clientX - x0; dy = e.touches[0].clientY - y0;
-  if (puxa && dy > 0 && dy > Math.abs(dx) * 1.5) { e.preventDefault(); dx = 0; puxarMostra(dy); return; }
-  if (sobe && dy < 0 && -dy > Math.abs(dx) * 1.5) { e.preventDefault(); dx = 0; subirMostra(-dy); return; }
-  if (Math.abs(dx) > Math.abs(dy)) {
-    e.preventDefault();
-    var w = window.innerWidth, t = 'translateX(' + (-atual * w + dx) / 5 / w * 100 + '%)';
-    trilho.style.webkitTransition = trilho.style.transition = 'none';
-    trilho.style.webkitTransform = trilho.style.transform = t;
-  }
+  if (y0 === null) return;
+  dy = e.touches[0].clientY - y0;
+  if (puxa && dy > 0) { e.preventDefault(); puxarMostra(dy); return; }
+  if (sobe && dy < 0) { e.preventDefault(); subirMostra(-dy); }
 }, false);
-document.addEventListener('touchend', function () {
-  if (x0 === null) return; x0 = null;
-  if (puxa && dy > 120 && dx === 0) { location.replace(location.pathname + '?r=' + Date.now()); return; }
-  if (sobe && dy < -120 && dx === 0) { subirMostra(0); abrirAjustes(); return; }
+function toqueFim() {
+  if (y0 === null) return; y0 = null;
+  if (puxa && dy > 120) { location.replace(location.pathname + '?r=' + Date.now()); return; }
   puxarMostra(0); subirMostra(0);
-  irPara(Math.abs(dx) > window.innerWidth / 6 ? atual + (dx < 0 ? 1 : -1) : atual);
-}, false);
-document.addEventListener('touchcancel', function () {
-  if (x0 === null) return; x0 = null;
-  puxarMostra(0); subirMostra(0); irPara(atual);
-}, false);
-document.addEventListener('keydown', function (e) { if (e.keyCode === 39) irPara(atual + 1); if (e.keyCode === 37) irPara(atual - 1); }, false);
+  if (sobe && dy < -120) abrirAjustes();
+}
+document.addEventListener('touchend', toqueFim, false);
+document.addEventListener('touchcancel', function () { dy = 0; toqueFim(); }, false);
+document.addEventListener('keydown', function (e) { if (e.keyCode === 40) irPara(atual + 1); if (e.keyCode === 38) irPara(atual - 1); }, false);
 
 /* ---------- Relógio ---------- */
 var DIAS = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
