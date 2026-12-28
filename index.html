@@ -124,6 +124,13 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 .tag{background:#3b1d1d;color:#f87171;font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px;font-weight:600}
 .spRel{max-width:none;padding:10px 14px}
 .spRel .sp-capa{width:56px;height:56px}
+.mini{display:flex}
+.mini>div{flex:1;background:#1b1f26;border-radius:16px;padding:10px 14px;min-width:0}
+.mini>div+div{margin-left:14px}
+.mini .ml{font-size:12px;color:#8a93a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .mv{font-size:18px;font-weight:700;float:right;margin-top:-2px}
+.mini .barra2{margin-top:8px;clear:both}
+.timer button{min-height:0;padding:0}
 /* Resumo */
 .resumo{padding:14px 36px 30px 24px}
 .resumo .card{cursor:pointer;min-height:130px}
@@ -152,6 +159,7 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
       <div class="card relogio"><div class="hora"><span id="hora">--:--</span></div><div class="prog"><i id="segBarra"></i></div></div>
     </div>
     <div class="sp spRel"></div>
+    <div class="mini" id="macMini"></div>
   </div>
   <div class="resumo"><div class="st" style="margin:0 7px 10px">Resumo</div><div class="met" id="resumo"></div></div>
   </section>
@@ -245,7 +253,7 @@ function http(met, url, hdr, corpo, cb) {
   x.send(corpo || null);
 }
 
-var VERSAO = '14';
+var VERSAO = '15';
 /* Recarrega sozinho quando sai versão nova no GitHub Pages */
 setInterval(function () {
   var x = new XMLHttpRequest();
@@ -648,6 +656,13 @@ function macDesenhar() {
       (on ? Math.round(v) : '–') + '<small>%</small></div><div class="barra2"><i style="width:' + (on ? v : 0) + '%;background:' + MED[i][3] + '"></i></div></div>';
   }
   $('macMet').innerHTML = h;
+  h = '';
+  for (i = 0; i < MED.length; i++) {
+    var mv = s[MED[i][0]];
+    if (on && (mv === undefined || mv === null)) continue;
+    h += '<div><span class="mv">' + (on ? Math.round(mv) + '%' : '–') + '</span><div class="ml">' + MED[i][1] + ' ' + MED[i][2] + '</div><div class="barra2"><i style="width:' + (on ? mv : 0) + '%;background:' + MED[i][3] + '"></i></div></div>';
+  }
+  $('macMini').innerHTML = h;
   var a = (mac && mac.apps) || [], js = JSON.stringify(a) + on + appConf;
   if (js === appsAntes) return; appsAntes = js; h = '';
   for (i = 0; i < a.length; i++)
