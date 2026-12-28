@@ -122,6 +122,8 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
 .app button{padding:8px 14px;font-size:13px}
 .app button.f{background:#3b1d1d;color:#f87171}
 .tag{background:#3b1d1d;color:#f87171;font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px;font-weight:600}
+.spRel{max-width:none;padding:10px 14px}
+.spRel .sp-capa{width:56px;height:56px}
 /* Resumo */
 .resumo{padding:14px 36px 30px 24px}
 .resumo .card{cursor:pointer;min-height:130px}
@@ -149,6 +151,7 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
     </div>
       <div class="card relogio"><div class="hora"><span id="hora">--:--</span></div><div class="prog"><i id="segBarra"></i></div></div>
     </div>
+    <div class="sp spRel"></div>
   </div>
   <div class="resumo"><div class="st" style="margin:0 7px 10px">Resumo</div><div class="met" id="resumo"></div></div>
   </section>
@@ -167,7 +170,7 @@ input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-rad
   <section class="tela rolar">
     <div class="topo"><div><div class="tt">Trabalho</div><div class="st" id="pomoInfo"></div></div></div>
     <div class="duas">
-      <div class="card"><div class="lbl"><span class="ico">🎯</span>Foco</div>
+      <div class="card" style="display:none"><div class="lbl"><span class="ico">🎯</span>Foco</div>
         <div class="pomo" id="pomo">25:00</div>
         <div class="centro">
           <button id="pIni" class="accbg">Iniciar</button><button id="pZera">Zerar</button><br>
@@ -242,7 +245,7 @@ function http(met, url, hdr, corpo, cb) {
   x.send(corpo || null);
 }
 
-var VERSAO = '13';
+var VERSAO = '14';
 /* Recarrega sozinho quando sai versão nova no GitHub Pages */
 setInterval(function () {
   var x = new XMLHttpRequest();
@@ -537,7 +540,7 @@ function pomoZerar(m) { modo = m || modo; rodando = false; resta = durs()[modo] 
 function pomoMostrar() {
   var s = Math.ceil(resta / 1000);
   $('pomo').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
-  $('pomoInfo').textContent = { foco: 'Foco', pausa: 'Pausa', longa: 'Pausa longa' }[modo] + ' · ' + feitos.n + ' pomodoro(s) hoje';
+  $('pomoInfo').textContent = 'Suas tarefas do dia';
 }
 function bipe() {
   try {
@@ -671,7 +674,6 @@ function resumo() {
   var s = (mac && mac.sis) || {};
   var C = [
     [3, '✅', 'Tarefas', pend.length ? pend.length + (pend.length === 1 ? ' pendente' : ' pendentes') : 'Tudo feito', pend.slice(0, 3)],
-    [3, '🎯', 'Foco', $('pomo').textContent, [(rodando ? 'Rodando · ' : 'Parado · ') + feitos.n + ' pomodoro(s) hoje']],
     [2, '🏠', 'Casa', lig.length ? lig.length + (lig.length === 1 ? ' ligado' : ' ligados') : 'Tudo desligado', lig.length ? [lig.join(', ')] : ['Toque para controlar']],
     [4, '💻', 'Meu Mac', mac ? 'Conectado' : 'Desconectado', mac ? ['Processador ' + Math.round(s.cpu || 0) + '% · Memória ' + Math.round(s.mem || 0) + '%'] : [c('macUrl', '') ? 'Procurando na rede…' : 'Configure nos Ajustes']]
   ];
