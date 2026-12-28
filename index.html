@@ -14,7 +14,7 @@ button{font:inherit;font-weight:600;color:inherit;background:#252a33;border:0;bo
 button:active{opacity:.7}
 input,textarea{font:inherit;color:#eef1f5;background:#252a33;border:0;border-radius:12px;padding:12px;width:100%;-webkit-user-select:text;user-select:text}
 #trilho{position:absolute;top:0;left:0;height:100%;width:500%;display:flex;transition:transform .3s ease}
-.tela{width:20%;height:100%;position:relative;overflow:hidden}
+.tela{width:20%;height:100%;position:relative;overflow:hidden;touch-action:pan-y;-ms-touch-action:pan-y}
 .rolar{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 24px 44px}
 .pag{display:flex;flex-direction:column;height:100%;padding:22px 24px 40px}
 .pag>*+*{margin-top:14px}
@@ -239,7 +239,7 @@ function http(met, url, hdr, corpo, cb) {
   x.send(corpo || null);
 }
 
-var VERSAO = '11';
+var VERSAO = '12';
 /* Recarrega sozinho quando sai versão nova no GitHub Pages */
 setInterval(function () {
   var x = new XMLHttpRequest();
@@ -299,6 +299,10 @@ document.addEventListener('touchend', function () {
   if (sobe && dy < -120 && dx === 0) { subirMostra(0); abrirAjustes(); return; }
   puxarMostra(0); subirMostra(0);
   irPara(Math.abs(dx) > window.innerWidth / 6 ? atual + (dx < 0 ? 1 : -1) : atual);
+}, false);
+document.addEventListener('touchcancel', function () {
+  if (x0 === null) return; x0 = null;
+  puxarMostra(0); subirMostra(0); irPara(atual);
 }, false);
 document.addEventListener('keydown', function (e) { if (e.keyCode === 39) irPara(atual + 1); if (e.keyCode === 37) irPara(atual - 1); }, false);
 
